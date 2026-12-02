@@ -1,0 +1,666 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Menahil 💗</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    color: #7b284f;
+    background: linear-gradient(135deg,#ffe4ec,#fbcfe8,#fce7f3);
+    overflow-x: hidden;
+}
+
+button {
+    background: linear-gradient(45deg,#ec4899,#fb7185);
+    border: 0;
+    color: white;
+    padding: 15px 28px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 15px;
+    box-shadow: 0 8px 20px #f472b655;
+    transition: .3s;
+}
+
+button:hover { transform: scale(1.05); }
+
+section { padding: 65px 20px; }
+
+h1 {
+    font-size: clamp(2.5rem,8vw,5rem);
+    color: #e11d73;
+}
+
+h2 {
+    color: #be185d;
+    margin-bottom: 25px;
+}
+
+p { line-height: 1.9; }
+
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background: linear-gradient(135deg,#f9a8d4,#fce7f3,#fbcfe8);
+    transition: opacity 1s;
+}
+
+#intro h1 { margin: 20px; }
+
+.envelope {
+    font-size: 100px;
+    animation: pulse 1.5s infinite;
+}
+
+#intro.fade {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+}
+
+.heart {
+    font-size: 90px;
+    animation: heartbeat 1.5s infinite;
+}
+
+.hero p {
+    max-width: 600px;
+    margin: 20px;
+}
+
+.message-box {
+    max-width: 750px;
+    margin: auto;
+    background: #ffffff88;
+    border: 2px solid white;
+    padding: 35px;
+    border-radius: 25px;
+    line-height: 2;
+    box-shadow: 0 10px 30px #ec489922;
+}
+
+#letter {
+    display: none;
+    margin-top: 25px;
+}
+
+#typedMessage {
+    white-space: pre-line;
+    line-height: 2.1;
+    font-size: 17px;
+    text-align: left;
+}
+
+#countdown {
+    font-size: clamp(1.5rem,5vw,3rem);
+    margin: 20px;
+    color: #e11d73;
+}
+
+#confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 90;
+}
+
+.floating {
+    position: fixed;
+    bottom: -50px;
+    pointer-events: none;
+    animation: floatUp linear forwards;
+    z-index: 5;
+}
+
+.star {
+    position: fixed;
+    color: white;
+    pointer-events: none;
+    animation: twinkle 2s infinite alternate;
+}
+
+footer {
+    background: #f9a8d4;
+    color: white;
+    padding: 30px;
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.2); }
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.1); }
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes twinkle {
+    from { opacity: .2; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1.3); }
+}
+
+@media(max-width:600px) {
+    .message-box { padding: 20px; }
+    #typedMessage { font-size: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<!-- SECRET OPENING -->
+<div id="intro">
+
+    <div class="envelope">💌</div>
+
+    <h1>For Menahil</h1>
+
+    <p>
+        A little surprise from someone
+        who wishes to be beside you today. 💗
+    </p>
+
+    <button onclick="openSurprise()">
+        ✨ Tap To Open Your Surprise ✨
+    </button>
+
+</div>
+
+<!-- HERO -->
+<div class="hero">
+
+    <div class="heart">💗</div>
+
+    <h1>Happy Birthday</h1>
+
+    <h2>My Beautiful Menahil 🎀</h2>
+
+    <p>
+        If I could make one wish today,
+        it would be to stand right beside you,
+        hold your hand and see that beautiful smile
+        on your face. 🌹
+    </p>
+
+    <button onclick="startSurprise()">
+        🎉 Your Birthday Surprise
+    </button>
+
+    <div id="countdown"></div>
+
+</div>
+
+<!-- EMOTIONAL LETTER -->
+<section>
+
+    <h2>💌 A Letter From My Heart</h2>
+
+    <div class="message-box">
+
+        <p>My Dearest Menahil, ❤️</p>
+
+        <p>
+            There are so many things I wish I could tell you
+            while looking into your eyes, but today,
+            I'll try to put a little piece of my heart
+            into these words.
+        </p>
+
+        <button onclick="openLetter()">
+            💌 Open My Heart
+        </button>
+
+        <div id="letter">
+
+            <p id="typedMessage"></p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MUSIC -->
+<section>
+
+    <h2>🎶 A Song For You 🎶</h2>
+
+    <p>Him & I — G-Eazy & Halsey 💗</p>
+
+    <p>
+        Some songs just feel a little more special
+        when they remind you of someone. ❤️
+    </p>
+
+    <button onclick="playSong()" id="musicBtn">
+        🎵 Play Him & I
+    </button>
+
+    <div id="songPlayer"
+         style="display:none;max-width:560px;margin:20px auto;border-radius:18px;overflow:hidden">
+
+        <iframe id="songFrame"
+            width="100%"
+            height="315"
+            src=""
+            title="Him & I"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowfullscreen
+            style="border:0">
+        </iframe>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    Made with endless love 💗
+    <br>
+    Especially for Menahil 🎂🌹
+
+    <p style="margin-top:12px;">
+        No matter how many miles separate us,
+        you will always have a special place in my heart. ❤️
+    </p>
+
+</footer>
+
+<script>
+
+// EMOTIONAL BIRTHDAY LETTER
+const birthdayMessage = `Happy Birthday, My Beautiful Menahil! 🎂❤️
+
+First of all, I wish I could be there with you today.
+
+I wish I could see your smile, bring you flowers,
+surprise you with your favourite things,
+and celebrate this beautiful day right beside you.
+
+But unfortunately, miles stand between us.
+And honestly, sometimes distance feels really unfair.
+There are moments when I wish I could simply travel
+through those miles just to see you for a few minutes.
+
+I might not be able to hold your hand today,
+give you a birthday hug, or look into your eyes
+while wishing you happy birthday...
+
+But please remember one thing:
+Distance can keep us physically apart,
+but it cannot make you any less special to me.
+
+You are someone whose presence makes my days brighter,
+whose smile can change my mood,
+and whose happiness genuinely matters to me.
+
+On your birthday, I wish you all the happiness
+that this world can possibly offer.
+
+May every silent wish in your heart come true.
+May you never lose that beautiful smile.
+May life surprise you with endless reasons to be happy.
+
+And one day, I hope we won't have to celebrate
+through screens and messages anymore.
+I hope I'll be able to wish you in person,
+look at you, hold your hand,
+and tell you how much this moment means to me.
+
+Until that day comes,
+I'll keep sending you love across every mile.
+
+Thank you for being YOU, Menahil.
+
+Happy Birthday once again, my favourite person. ❤️
+
+If I could give you one gift today,
+it would be the ability to see yourself
+through my eyes, just for a moment.
+
+Maybe then you would understand
+how truly special you are to me.
+
+Stay happy. Stay blessed.
+And please keep smiling.
+
+Sending you the biggest hug
+from miles away. 🫂💗
+
+With all my love,
+Someone who wishes he could be there today. 🌹`;
+
+// OPEN SECRET SCREEN
+function openSurprise() {
+
+    const intro = document.getElementById("intro");
+
+    intro.classList.add("fade");
+
+    setTimeout(() => {
+
+        intro.style.display = "none";
+
+        launchConfetti();
+
+        document.querySelector(".hero").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    }, 1000);
+
+}
+
+// COUNTDOWN
+let countdownStarted = false;
+
+function startSurprise() {
+
+    if (countdownStarted) return;
+
+    countdownStarted = true;
+
+    const counter = document.getElementById("countdown");
+
+    let number = 5;
+
+    counter.innerHTML = number;
+
+    const interval = setInterval(() => {
+
+        number--;
+
+        if (number > 0) {
+
+            counter.innerHTML = number;
+
+        } else {
+
+            clearInterval(interval);
+
+            counter.innerHTML =
+                "🎉 HAPPY BIRTHDAY MENAHIL! 🎉";
+
+            launchConfetti();
+
+        }
+
+    }, 1000);
+
+}
+
+// TYPING LETTER
+let letterOpened = false;
+
+function openLetter() {
+
+    const letter = document.getElementById("letter");
+
+    const output = document.getElementById("typedMessage");
+
+    letter.style.display = "block";
+
+    letter.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+    launchConfetti();
+
+    if (letterOpened) return;
+
+    letterOpened = true;
+
+    let i = 0;
+
+    function type() {
+
+        if (i < birthdayMessage.length) {
+
+            output.textContent += birthdayMessage.charAt(i);
+
+            i++;
+
+            setTimeout(type, 30);
+
+        }
+
+    }
+
+    type();
+
+}
+
+// MUSIC
+function playSong() {
+
+    const player = document.getElementById("songPlayer");
+
+    const frame = document.getElementById("songFrame");
+
+    const btn = document.getElementById("musicBtn");
+
+    player.style.display = "block";
+
+    frame.src =
+        "https://www.youtube.com/embed/SA7AIQw-7Ms?autoplay=1";
+
+    btn.innerHTML = "💗 Him & I Player Opened";
+
+    player.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+// FLOATING HEARTS AND ROSES
+function createFloating() {
+
+    const el = document.createElement("div");
+
+    el.className = "floating";
+
+    const items = [
+        "💗", "💕", "🌸", "🌹",
+        "💖", "🎀", "✨"
+    ];
+
+    el.innerHTML =
+        items[Math.floor(Math.random() * items.length)];
+
+    el.style.left = Math.random() * 100 + "vw";
+
+    el.style.fontSize =
+        (20 + Math.random() * 25) + "px";
+
+    el.style.animationDuration =
+        (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(), 10000);
+
+}
+
+setInterval(createFloating, 700);
+
+// TWINKLING STARS
+for (let i = 0; i < 35; i++) {
+
+    const star = document.createElement("div");
+
+    star.className = "star";
+
+    star.innerHTML = "✦";
+
+    star.style.left = Math.random() * 100 + "vw";
+
+    star.style.top = Math.random() * 100 + "vh";
+
+    star.style.fontSize =
+        (8 + Math.random() * 18) + "px";
+
+    star.style.animationDelay =
+        Math.random() * 3 + "s";
+
+    document.body.appendChild(star);
+
+}
+
+// CONFETTI
+const canvas = document.getElementById("confetti");
+
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+let confettiActive = false;
+
+function resizeCanvas() {
+
+    canvas.width = window.innerWidth;
+
+    canvas.height = window.innerHeight;
+
+}
+
+resizeCanvas();
+
+window.addEventListener("resize", resizeCanvas);
+
+function launchConfetti() {
+
+    if (confettiActive) return;
+
+    confettiActive = true;
+
+    particles = [];
+
+    for (let i = 0; i < 250; i++) {
+
+        particles.push({
+
+            x: Math.random() * canvas.width,
+
+            y: -Math.random() * canvas.height,
+
+            size: Math.random() * 8 + 3,
+
+            speed: Math.random() * 5 + 2,
+
+            color: [
+                "#ff69b4",
+                "#ffd700",
+                "#ffffff",
+                "#ff1493",
+                "#c084fc",
+                "#fb7185"
+            ][Math.floor(Math.random() * 6)],
+
+            rotation: Math.random() * 360
+
+        });
+
+    }
+
+    animateConfetti();
+
+    setTimeout(() => {
+
+        confettiActive = false;
+
+        ctx.clearRect(
+            0, 0, canvas.width, canvas.height
+        );
+
+    }, 6000);
+
+}
+
+function animateConfetti() {
+
+    if (!confettiActive) return;
+
+    ctx.clearRect(
+        0, 0, canvas.width, canvas.height
+    );
+
+    particles.forEach(p => {
+
+        ctx.save();
+
+        ctx.translate(p.x, p.y);
+
+        ctx.rotate(p.rotation);
+
+        ctx.fillStyle = p.color;
+
+        ctx.fillRect(
+            0, 0, p.size, p.size * 1.5
+        );
+
+        ctx.restore();
+
+        p.y += p.speed;
+
+        p.x += Math.sin(p.rotation) * 2;
+
+        p.rotation += 0.05;
+
+        if (p.y > canvas.height) {
+
+            p.y = -10;
+
+            p.x = Math.random() * canvas.width;
+
+        }
+
+    });
+
+    requestAnimationFrame(animateConfetti);
+
+}
+
+</script>
+
+</body>
+</html>
